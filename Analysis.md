@@ -34,20 +34,21 @@ The purpose of `FileConductor` is only to help in transferring (`conducting`) th
     - change file's name in the source catalogue,
     - move the file to a different catalogue on source server,
     - do not archive downloaded files locally - each process which actually takes and processes the file should decide whether the file is archived or not - `FileConductor` only helps in transferring the files.
-6. Actions after uploading/exporting the file:
+ 6. Actions after uploading/exporting the file:
     - files exported from local catalogues should always be archived in some subcatalogue (name of the archive folder should be strictly defined?),
-  e) Types of files to download/monitor:
+
+ 7. Types of files to download/monitor:
     - with any extension,
     - only with specified extension(s).
 
- 5. Notifications/errors handling:
-  a) allow to send email notifications about connection errors (problem with SQL connection, with FTP/SFTP connection, filesystem actions issues etc.) - different email details should be possible to be provided for each folder watched,
-  b) optionally allow to send email notifications about every successful import/export process.
+ 8. Notifications/errors handling:
+  - allow to send email notifications about connection errors (problem with SQL connection, with FTP/SFTP connection, filesystem actions issues etc.) - different email details should be possible to be provided for each folder watched,
+  - optionally allow to send email notifications about every successful import/export process.
 
- 6. Acceptance/verification tests:
-  a) Define set of acceptance tests scenarious the application should met,
-  b) Mocking the SFTP/FTP servers? Preparation of scripts uploading/downloading several files from them?
+ 9. Acceptance/verification tests:
+  - Define set of acceptance tests scenarious the application should met,
+  - Mocking the SFTP/FTP servers? Preparation of scripts uploading/downloading several files from them?
 
- 7. GUI:
-  a) for the beginning, focus only on the functionalities of the Windows Service app, without providing any graphical interface,
-  b) in the end, if the solution is stable, think about implementing a GUI configurator tool / installator (?).
+ 10. GUI:
+  - for the beginning, focus only on the functionalities of the Windows Service app, without providing any graphical interface,
+  - in the end, if the solution is stable, think about implementing a GUI configurator tool / installator (?).
