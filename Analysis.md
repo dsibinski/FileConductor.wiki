@@ -52,3 +52,8 @@ The purpose of `FileConductor` is only to help in transferring (`conducting`) th
  10. GUI:
   - for the beginning, focus only on the functionalities of the Windows Service app, without providing any graphical interface,
   - in the end, if the solution is stable, think about implementing a GUI configurator tool / installator (?).
+
+# Technical ideas
+Each folder/pair of folders (source/destination) monitored is called `watcher`. A watcher can possess a name, source and destination folder, protocol used for communication (local/FTP/SFTP/FTPS), schedule for checking for new files, files taking policy (download all/download only new/changed etc.), email settings configuration to send alerts, database connection details with the name of the procedure to be executed in the end of processing the file etc.
+
+There may be multiple watchers started at the same time, monitoring and processing files coming from/to various locations, both local and remote ones. The application could be a single-thread, putting the watchers' job on the tasks queue. `FileConductor` will take the first next task to execute from the tasks queue (by the schedules set on watchers) and execute it when needed. This will exclude thread-related issues.
